@@ -1,0 +1,3 @@
+# key and role assignments of the accounts on this machine, written by the php yii account commands
+/config/keys/
+/rbac/assignments.php

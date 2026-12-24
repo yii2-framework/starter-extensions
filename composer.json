@@ -1,66 +1,67 @@
 {
-    "name": "yii2-extensions/template",
-    "type": "library",
-    "description": "_____",
-    "homepage": "https://yii2-framework.github.io/docs/extensions/template/",
+    "name": "yii2-framework/starter-extensions",
+    "type": "yii2-scaffold",
+    "description": "Feature layers for applications built from yii2-framework/starter: Yii extensions installed and configured in one step.",
+    "homepage": "https://github.com/yii2-framework/starter-extensions",
     "keywords": [
-        "_____"
+        "accounts",
+        "authentication",
+        "debugger",
+        "extensions",
+        "layer",
+        "scaffold",
+        "starter",
+        "yii2",
+        "yii22"
     ],
     "license": "BSD-3-Clause",
     "support": {
-        "docs": "https://yii2-framework.github.io/docs/extensions/template/",
-        "issues": "https://github.com/yii2-extensions/template/issues",
-        "source": "https://github.com/yii2-extensions/template"
+        "docs": "https://github.com/yii2-framework/starter-extensions/tree/main/docs",
+        "issues": "https://github.com/yii2-framework/starter-extensions/issues",
+        "source": "https://github.com/yii2-framework/starter-extensions"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
         "php": ">=8.3",
-        "yiisoft/yii2": "^22.0@dev"
+        "yii2-framework/starter": "^0.2"
     },
     "require-dev": {
-        "infection/infection": "^0.35",
-        "maglnet/composer-require-checker": "^4.1",
         "php-forge/coding-standard": "^0.3",
+        "php-forge/scaffold": "^0.7.2",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0.3",
         "phpunit/phpunit": "^12.5",
-        "yii2-extensions/phpstan": "^0.6"
-    },
-    "autoload": {
-        "psr-4": {
-            "yii\\template\\": "src"
-        }
+        "yii2-extensions/debug": "^0.3",
+        "yii2-extensions/phpstan": "^0.7",
+        "yii2-extensions/user": "^0.1"
     },
     "autoload-dev": {
         "psr-4": {
-            "yii\\template\\tests\\": "tests"
+            "yii2\\framework\\starter\\extensions\\tests\\": "tests"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "1.0.x-dev"
+            "dev-main": "0.1.x-dev"
+        },
+        "scaffold": {
+            "manifest": "scaffold.json"
         }
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "infection/extension-installer": true,
+            "php-forge/scaffold": false,
             "phpstan/extension-installer": true,
             "yiisoft/yii2-composer": true
         }
     },
     "scripts": {
         "actionlint": "actionlint",
-        "check-dependencies": "composer-require-checker check",
         "ecs": "ecs check --fix",
         "ecs-check": "ecs check --ansi",
-        "mutation": [
-            "Composer\\Config::disableProcessTimeout",
-            "@php -d memory_limit=-1 vendor/bin/infection"
-        ],
-        "mutation-static": "@mutation --static-analysis-tool=phpstan",
         "rector": "rector process",
         "rector-check": "rector process --dry-run",
         "static": "phpstan --memory-limit=-1",
@@ -69,11 +70,8 @@
     },
     "scripts-descriptions": {
         "actionlint": "Lints GitHub Actions workflows with actionlint.",
-        "check-dependencies": "Verifies that used symbols are declared as Composer dependencies.",
         "ecs": "Applies coding standard fixes with ECS.",
         "ecs-check": "Checks coding standards with ECS without modifying files.",
-        "mutation": "Runs mutation testing with Infection.",
-        "mutation-static": "Runs mutation testing with Infection and PHPStan static analysis.",
         "rector": "Applies automated refactoring with Rector.",
         "rector-check": "Previews Rector refactoring without modifying files.",
         "static": "Runs static analysis with PHPStan.",

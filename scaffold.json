@@ -1,0 +1,50 @@
+{
+    "modes": {
+        ".gitignore": "append"
+    },
+    "groups": {
+        "features": {
+            "multiple": true,
+            "summary": "Yii extensions installed and configured in the application."
+        }
+    },
+    "layers": {
+        "debug": {
+            "summary": "Debug toolbar and debugger panels, in development only.",
+            "group": "features",
+            "recommended": true,
+            "copy": [{ "from": "layers/debug/config", "to": "config" }],
+            "extends": ["yii2-framework/starter"],
+            "composer": {
+                "require-dev": {
+                    "yii2-extensions/debug": "^0.3"
+                }
+            }
+        },
+        "user": {
+            "summary": "User accounts: registration, sign-in, recovery, two-step verification and administration.",
+            "group": "features",
+            "copy": [
+                { "from": "layers/user/config", "to": "config" },
+                { "from": "layers/user/rbac", "to": "rbac" },
+                { "from": "layers/user/stubs/gitignore", "to": ".gitignore" }
+            ],
+            "extends": ["yii2-framework/starter"],
+            "modes": {
+                "config/extensions/user.php": "preserve"
+            },
+            "composer": {
+                "require": {
+                    "yii2-extensions/user": "^0.1"
+                },
+                "scripts": {
+                    "post-create-project-cmd": ["@php yii account/key config/keys/totp-primary.key"],
+                    "post-migrate-cmd": [
+                        "@php yii account/create-admin-role administrator",
+                        "@php yii account/create-admin admin admin@example.com administrator"
+                    ]
+                }
+            }
+        }
+    }
+}

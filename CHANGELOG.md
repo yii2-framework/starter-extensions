@@ -6,3 +6,5 @@ The format is based on [Conventional Commits](https://www.conventionalcommits.or
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 0.1.0 Under development
+
+- feat: initial development release.
