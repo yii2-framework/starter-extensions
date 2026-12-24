@@ -126,8 +126,11 @@ composer update
 ```
 
 Without `--layer`, `remove` takes out every layer of the package. `prune` deletes the files of the layer you did not
-edit; until then its configuration stays active. The account tables, the key and the roles stay, but Git no longer
-ignores `config/keys/` and `rbac/assignments.php`: delete them, or ignore them yourself, before the next commit.
+edit; until then its configuration stays active. A file you edited stays after `prune`, and `config/extensions/user.php`
+is one as soon as you set the name the authenticator app shows: it still names classes of the extension, so delete it,
+and `config/console/extensions/user.php` if you edited that one, before `composer update` removes the package. Otherwise
+the application stops when it starts. The account tables, the key and the roles stay, but Git no longer ignores
+`config/keys/` and `rbac/assignments.php`: delete them, or ignore them yourself, before the next commit.
 
 [Back to documentation](../README.md#documentation)
 
