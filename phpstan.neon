@@ -10,10 +10,17 @@ parameters:
     phpVersion: 80300
 
     paths:
-        - src
+        - layers
         - tests
 
+    # the starter does not autoload its classes from `vendor/`; the layers and the tests name some of them.
+    scanDirectories:
+        - vendor/yii2-framework/starter/src
+
     tmpDir: %currentWorkingDirectory%/runtime
+
+    yii2:
+        config_path: tests/Support/phpstan-config.php
 
     # Enable strict advanced checks
     checkImplicitMixed: true

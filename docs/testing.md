@@ -1,138 +1,51 @@
 # Testing
 
-This package provides a consistent set of [Composer](https://getcomposer.org/) scripts for local validation.
+What this package distributes is `scaffold.json` and the files under `layers/`: configuration, without a class. The
+suite applies the manifest with the engine that applies it in a project, [`php-forge/scaffold`][scaffold], over the
+files of [`yii2-framework/starter`][starter], and starts the result with the extensions installed in `vendor/`. What an
+extension does is tested in its own repository.
 
-Tool references:
-
-- [Actionlint](https://github.com/rhysd/actionlint) for GitHub Actions workflow linting.
-- [Codespell](https://github.com/codespell-project/codespell) for spelling checks.
-- [Composer Require Checker](https://github.com/maglnet/ComposerRequireChecker) for dependency definition checks.
-- [Easy Coding Standard (ECS)](https://github.com/easy-coding-standard/easy-coding-standard) for coding standards.
-- [EditorConfig Checker](https://github.com/editorconfig-checker/editorconfig-checker) for EditorConfig compliance.
-- [Gitleaks](https://github.com/gitleaks/gitleaks) for secret scanning.
-- [Infection](https://infection.github.io/) for mutation testing.
-- [Markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) for Markdown linting.
-- [PHPStan](https://phpstan.org/) for static analysis.
-- [PHPUnit](https://phpunit.de/) for unit tests.
-- [Prettier](https://prettier.io/) for Markdown and YAML formatting checks.
-- [Rector](https://github.com/rectorphp/rector) for automated refactoring.
-- [Yamllint](https://github.com/adrienverge/yamllint) for YAML linting.
-- [Zizmor](https://github.com/zizmorcore/zizmor) for GitHub Actions security audits.
-
-## Automated refactoring (Rector)
-
-Run Rector to apply automated code refactoring. This command modifies files.
+## Run the checks
 
 ```bash
-composer rector
+composer tests          # PHPUnit
+composer static         # PHPStan on the layers and the tests
+composer ecs-check      # coding standard
+composer rector-check   # Rector, without changing files
 ```
 
-Preview the refactoring without modifying files.
+On PHP 8.6 install the development requirements with `composer update --ignore-platform-req=php`.
 
-```bash
-composer rector-check
-```
+## How the suite works
 
-## Coding standards (ECS)
+- `tests/Support/ScaffoldProject.php` builds a project under `runtime/tests/<name>` with the starter applied, and runs
+  `vendor/bin/scaffold` and `php yii` in it as child processes. The project uses the packages in the `vendor/` of this
+  repository and loads `app\` from its own `src/`, where the scaffold copied the classes of the starter.
+- The starter does not autoload its classes from `vendor/`: `phpstan.neon` names their directory in `scanDirectories`.
+- `php-forge/scaffold` is a development requirement with its Composer plugin disabled in `allow-plugins`: nothing is
+  scaffolded into this repository.
 
-Check coding standards without modifying files.
+| Tests             | Cover                                                                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `ManifestTest`    | The group, the recommended layer, the requirements, that every file is shipped, and that a layer has no PHP but its configuration files. |
+| `LayerTest`       | For each layer: the files and their modes, the sections of `composer.json`, and that `remove` with `prune` takes them back.              |
+| `DebugConfigTest` | The module in the application the starter builds with `YII_ENV` `dev`, `prod` and `test`, and an option another file adds.               |
+| `UserConfigTest`  | The merged web configuration: identity, account links, address of the mailed links, a missing key, and who sees the account list.        |
+| `UserConsoleTest` | The Composer scripts of the layer around `php yii migrate`, run twice.                                                                   |
 
-```bash
-composer ecs-check
-```
+## What is not covered
 
-Apply coding standard fixes. Review the changes before keeping them.
+The suite sends no HTTP request. Before a release, create a project with the installer for each frontend, with both
+layers, start it with `php yii serve`, and check by hand:
 
-```bash
-composer ecs
-```
-
-## Dependency definition check
-
-Verify that runtime dependencies are correctly declared in `composer.json`.
-
-```bash
-composer check-dependencies
-```
-
-## Mutation testing (Infection)
-
-Run mutation testing.
-
-```bash
-composer mutation
-```
-
-Run mutation testing with PHPStan static analysis enabled.
-
-```bash
-composer mutation-static
-```
-
-Thresholds, thread count and memory options live in `infection.json5`. CI enforces the same thresholds.
-
-## Repository quality checks
-
-CI runs actionlint, codespell, EditorConfig Checker, markdownlint-cli2, Prettier and yamllint through the shared
-[yii2-framework/actions](https://github.com/yii2-framework/actions) quality workflow. The repository's formatting rules
-stay in `.editorconfig`.
-
-Make actionlint and ShellCheck available on `PATH` to lint workflows locally.
-
-```bash
-composer actionlint
-```
-
-## Static analysis (PHPStan)
-
-Run static analysis.
-
-```bash
-composer static
-```
-
-## Unit tests (PHPUnit)
-
-Run the full test suite.
-
-```bash
-composer tests
-```
-
-## Workflow security checks
-
-CI runs zizmor and Gitleaks through the shared security workflow. Gitleaks uses its default rules. The Gitleaks scan
-requires `GITLEAKS_LICENSE` in the workflow.
-
-Make zizmor available on `PATH` to audit the workflows locally with the same pedantic persona.
-
-```bash
-composer zizmor
-```
-
-Zizmor needs GitHub API access for its online audits. Use the offline flag to run without API access.
-
-```bash
-composer zizmor -- --offline
-```
-
-Report hosted CI execution and its PHP/OS matrix separately from these local commands. Keep generated reports in ignored
-`internal/`.
-
-## Passing extra arguments
-
-Composer scripts support forwarding additional arguments using `--`.
-
-Run PHPUnit with code coverage report generation.
-
-```bash
-composer tests -- --coverage-html internal/coverage
-```
-
-Run PHPStan with a different memory limit.
-
-```bash
-composer static -- --memory-limit=512M
-```
+1. The installer prints the credentials once, and `git status` lists neither the key nor the role assignments.
+2. `/`, `/account/login`, `/account/register` and `/debug` answer, and `/user/login` answers 404.
+3. The administrator signs in, and the navigation links to the account list; an ordinary account does not see the link.
+4. A registration writes a message to `runtime/mail/` whose link confirms the account.
+5. With `YII_ENV=prod`, `/debug` answers 404.
+6. A project without a layer of this package has no account link, and `/account/login` and `/debug` answer 404.
 
 [Back to documentation](../README.md#documentation)
+
+[scaffold]: https://github.com/php-forge/scaffold
+[starter]: https://github.com/yii2-framework/starter
