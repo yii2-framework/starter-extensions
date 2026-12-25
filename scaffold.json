@@ -22,7 +22,7 @@
             }
         },
         "user": {
-            "summary": "User accounts: registration, sign-in, recovery, two-step verification and administration.",
+            "summary": "Accounts: registration, sign-in, recovery, two-step verification, staff.",
             "group": "features",
             "copy": [
                 { "from": "layers/user/config", "to": "config" },

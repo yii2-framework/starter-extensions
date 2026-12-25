@@ -56,7 +56,8 @@ php yii serve
 The installer creates the first administrator after the migrations and prints its password once. Sign in at
 `http://localhost:8080/account/login`; the debugger answers at `http://localhost:8080/debug`.
 
-Without questions only the layers you name are added: `debug` is recommended, not implied.
+Without questions the installer adds the recommended layers too: `--layer=yii2-framework/starter-extensions:user` gives
+`user` and `debug`, and `--layer=yii2-framework/starter-extensions:none` declines both.
 
 The [installation guide](https://github.com/yii2-framework/starter-extensions/blob/main/docs/installation.md) adds a
 layer to a project without the installer, lists the files and settings of each one, and covers the way to production.
